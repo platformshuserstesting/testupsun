@@ -20,12 +20,3 @@ Flags:
 | `-workers`    | 4       | number of worker goroutines in the pool             |
 | `-jobs`       | 10      | number of jobs (squares of 1..jobs) to process      |
 | `-goroutines` | 100     | number of goroutines incrementing the shared counter |
-
-## Test
-
-```sh
-go vet ./...
-go test -race ./...
-```
-
-The race detector (`-race`) checks the concurrency for data races; it needs cgo on some platforms, and plain `go test ./...` works without it.
