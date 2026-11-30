@@ -37,7 +37,7 @@ func main() {
 	for i := range input {
 		input[i] = i + 1
 	}
-	results := runWorkerPool(ctx, *workers, input)
+	results := runWorkersPool(ctx, *workers, input)
 	fmt.Printf("Worker pool (%d workers, %d jobs): %v\n", *workers, *jobs, results)
 
 	// 2. Shared counter.

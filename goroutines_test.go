@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-func TestRunWorkerPool(t *testing.T) {
+func TestRunWorkersPool(t *testing.T) {
 	tests := []struct {
 		name    string
 		workers int
@@ -29,15 +29,15 @@ func TestRunWorkerPool(t *testing.T) {
 				input[i] = i + 1
 				want[i] = (i + 1) * (i + 1)
 			}
-			got := runWorkerPool(context.Background(), tc.workers, input)
+			got := runWorkersPool(context.Background(), tc.workers, input)
 			if !reflect.DeepEqual(got, want) {
-				t.Fatalf("runWorkerPool(%d workers, %d jobs) = %v, want %v", tc.workers, tc.jobs, got, want)
+				t.Fatalf("runWorkersPool(%d workers, %d jobs) = %v, want %v", tc.workers, tc.jobs, got, want)
 			}
 		})
 	}
 }
 
-func TestRunWorkerPoolCancelled(t *testing.T) {
+func TestRunWorkersPoolCancelled(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
 
@@ -48,16 +48,16 @@ func TestRunWorkerPoolCancelled(t *testing.T) {
 
 	done := make(chan []int, 1)
 	go func() {
-		done <- runWorkerPool(ctx, 4, input)
+		done <- runWorkersPool(ctx, 4, input)
 	}()
 
 	select {
 	case got := <-done:
-		if len(got) > len(input) {
-			t.Fatalf("got %d results, want at most %d", len(got), len(input))
+		if len(got) >= len(input)/2 {
+			t.Fatalf("got %d results after cancellation, want fewer than %d", len(got), len(input)/2)
 		}
 	case <-time.After(2 * time.Second):
-		t.Fatal("runWorkerPool did not return promptly after cancellation")
+		t.Fatal("runWorkersPool did not return promptly after cancellation")
 	}
 }
 

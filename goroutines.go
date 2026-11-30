@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-// runWorkerPool squares every value in jobs using a fan-out/fan-in pool of
+// runWorkersPool squares every value in jobs using a fan-out/fan-in pool of
 // worker goroutines. A producer goroutine feeds the jobs channel, the workers
 // write to a results channel, and a sync.WaitGroup closes results once every
 // worker has finished. The returned slice is sorted so the output is
@@ -16,7 +16,7 @@ import (
 //
 // If ctx is cancelled, the producer and workers stop early and the function
 // returns whatever results were collected so far (possibly none).
-func runWorkerPool(ctx context.Context, workers int, jobs []int) []int {
+func runWorkersPool(ctx context.Context, workers int, jobs []int) []int {
 	if workers < 1 {
 		workers = 1
 	}
