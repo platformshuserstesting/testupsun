@@ -49,7 +49,7 @@ func main() {
 	fmt.Printf("Worker pool (%d workers, %d jobs): %v [%s]\n", *workers, *jobs, squares, time.Since(start))
 
 	start = time.Now()
-	sum := ParallelSum(input, *workers)
+	sum := ParallelSums(input, *workers)
 	fmt.Printf("Parallel sum of 1..%d in %d parts: %d [%s]\n", *jobs, *workers, sum, time.Since(start))
 
 	const perGoroutine, goroutines = 1000, 100

@@ -72,9 +72,9 @@ func WorkerPool(ctx context.Context, workers int, jobs []int, fn func(int) int) 
 	return out, nil
 }
 
-// ParallelSum splits nums into up to parts chunks, sums each chunk in its own
+// ParallelSums splits nums into up to parts chunks, sums each chunk in its own
 // goroutine and combines the partial sums.
-func ParallelSum(nums []int, parts int) int {
+func ParallelSums(nums []int, parts int) int {
 	if len(nums) == 0 {
 		return 0
 	}
