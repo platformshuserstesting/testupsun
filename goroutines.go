@@ -135,9 +135,9 @@ func (c *SafeCounter) Value() int {
 	return c.n
 }
 
-// ConcurrentIncrement starts the given number of goroutines, each of which
+// ConcurrentIncrements starts the given number of goroutines, each of which
 // increments a shared SafeCounter n times, and returns the final total.
-func ConcurrentIncrement(n, goroutines int) int {
+func ConcurrentIncrements(n, goroutines int) int {
 	var c SafeCounter
 	var wg sync.WaitGroup
 	for g := 0; g < goroutines; g++ {

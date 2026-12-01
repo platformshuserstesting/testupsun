@@ -54,7 +54,7 @@ func main() {
 
 	const perGoroutine, goroutines = 1000, 100
 	start = time.Now()
-	total := ConcurrentIncrement(perGoroutine, goroutines)
+	total := ConcurrentIncrements(perGoroutine, goroutines)
 	fmt.Printf("Safe counter (%d goroutines x %d increments): %d [%s]\n", goroutines, perGoroutine, total, time.Since(start))
 
 	start = time.Now()
