@@ -20,7 +20,7 @@ const (
 )
 
 func main() {
-	workers := flag.Int("workers", 4, "number of worker goroutines (must be between 1 and 10000)")
+	workers := flag.Int("workers", 10, "number of worker goroutines (must be between 1 and 10000)")
 	jobs := flag.Int("jobs", 20, "number of jobs to process (must be between 0 and 46340)")
 	flag.Parse()
 
