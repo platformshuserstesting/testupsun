@@ -14,7 +14,10 @@ Examples (see `goroutines.go`):
   `context.WithTimeout` deadline passes.
 
 Every goroutine exits when its input channel closes or its context is
-cancelled, so nothing leaks.
+cancelled. Two cases can still leave a goroutine running: `RunWithTimeout`
+abandons work that ignores the deadline, so that goroutine runs until the work
+returns, and a caller that stops reading from `Pipeline` must cancel the
+context or both stage goroutines stay blocked.
 
 ## Requirements
 
@@ -35,4 +38,5 @@ Flags:
 | `-jobs` | 20 | jobs sent to the pool (must be >= 0) |
 | `-timeout` | 2s | deadline for the timeout example (must be > 0) |
 
-Invalid values print an error on stderr and exit with code 2.
+Invalid values print an error on stderr and exit with code 2. `-h` prints the
+flag help and exits with code 0.

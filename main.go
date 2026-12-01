@@ -5,6 +5,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -24,6 +25,9 @@ func run(args []string, stdout, stderr io.Writer) int {
 	jobs := fs.Int("jobs", 20, "number of jobs sent to the worker pool (>= 0)")
 	timeout := fs.Duration("timeout", 2*time.Second, "deadline for the timeout example (> 0)")
 	if err := fs.Parse(args); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return 0
+		}
 		return 2
 	}
 
@@ -69,12 +73,9 @@ func run(args []string, stdout, stderr io.Writer) int {
 	fast := RunWithTimeout(ctx, *timeout, func(ctx context.Context) error { return nil })
 	fmt.Fprintf(stdout, "fast work: %s\n", describe(fast))
 	slow := RunWithTimeout(ctx, *timeout, func(ctx context.Context) error {
-		select {
-		case <-time.After(*timeout * 2):
-			return nil
-		case <-ctx.Done():
-			return ctx.Err()
-		}
+		// Slow work never finishes on its own; it stops when the deadline passes.
+		<-ctx.Done()
+		return ctx.Err()
 	})
 	fmt.Fprintf(stdout, "slow work: %s\n", describe(slow))
 
