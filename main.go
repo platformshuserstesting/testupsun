@@ -11,17 +11,24 @@ import (
 	"time"
 )
 
+// maxJobs and maxWorkers cap -jobs and -workers so a huge value is rejected
+// instead of exhausting memory.
+const (
+	maxJobs    = 100000
+	maxWorkers = 10000
+)
+
 func main() {
-	workers := flag.Int("workers", 4, "number of worker goroutines (must be > 0)")
-	jobs := flag.Int("jobs", 20, "number of jobs to process (must be >= 0)")
+	workers := flag.Int("workers", 4, "number of worker goroutines (must be between 1 and 10000)")
+	jobs := flag.Int("jobs", 20, "number of jobs to process (must be between 0 and 100000)")
 	flag.Parse()
 
-	if *workers <= 0 {
-		fmt.Fprintln(os.Stderr, "error: -workers must be greater than 0")
+	if *workers <= 0 || *workers > maxWorkers {
+		fmt.Fprintf(os.Stderr, "error: -workers must be between 1 and %d\n", maxWorkers)
 		os.Exit(2)
 	}
-	if *jobs < 0 {
-		fmt.Fprintln(os.Stderr, "error: -jobs must not be negative")
+	if *jobs < 0 || *jobs > maxJobs {
+		fmt.Fprintf(os.Stderr, "error: -jobs must be between 0 and %d\n", maxJobs)
 		os.Exit(2)
 	}
 

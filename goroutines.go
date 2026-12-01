@@ -61,10 +61,15 @@ func WorkerPool(ctx context.Context, workers int, jobs []int, fn func(int) int) 
 	}()
 
 	out := make([]int, len(jobs))
+	received := 0
 	for r := range resCh {
 		out[r.index] = r.value
+		received++
 	}
-	return out, ctx.Err()
+	if received < len(jobs) {
+		return out, ctx.Err()
+	}
+	return out, nil
 }
 
 // ParallelSum splits nums into up to parts chunks, sums each chunk in its own

@@ -18,8 +18,8 @@ go run .
 go run . -workers 8 -jobs 50
 ```
 
-`-workers` must be greater than 0; invalid values print an error and exit with
-a non-zero status.
+`-workers` must be between 1 and 10000 and `-jobs` must be between 0 and 100000;
+invalid values print an error and exit with status 2.
 
 ## Test
 
