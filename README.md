@@ -18,13 +18,6 @@ go run .
 go run . -workers 8 -jobs 50
 ```
 
-`-workers` must be between 1 and 10000 and `-jobs` must be between 0 and 100000;
-invalid values print an error and exit with status 2.
-
-## Test
-
-```sh
-go test -race ./...
-```
-
-The race detector requires cgo; if it is unavailable, run `go test ./...`.
+`-workers` must be between 1 and 10000 and `-jobs` must be between 0 and 46340
+(the largest value whose results fit in a 32-bit `int`); invalid values print an
+error and exit with status 2.

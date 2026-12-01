@@ -12,15 +12,16 @@ import (
 )
 
 // maxJobs and maxWorkers cap -jobs and -workers so a huge value is rejected
-// instead of exhausting memory.
+// instead of exhausting memory. maxJobs is the largest n whose square (and the
+// sum 1..n) still fits in a 32-bit int, so results are correct on 386 and arm.
 const (
-	maxJobs    = 100000
+	maxJobs    = 46340
 	maxWorkers = 10000
 )
 
 func main() {
 	workers := flag.Int("workers", 4, "number of worker goroutines (must be between 1 and 10000)")
-	jobs := flag.Int("jobs", 20, "number of jobs to process (must be between 0 and 100000)")
+	jobs := flag.Int("jobs", 20, "number of jobs to process (must be between 0 and 46340)")
 	flag.Parse()
 
 	if *workers <= 0 || *workers > maxWorkers {
