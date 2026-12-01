@@ -1,7 +1,6 @@
 # testupsun
 
-A small Go program that exercises goroutines in a few common patterns, with
-tests that check each one is correct and race-free.
+A small Go program that exercises goroutines in a few common patterns.
 
 Examples (see `goroutines.go`):
 
@@ -37,10 +36,3 @@ Flags:
 | `-timeout` | 2s | deadline for the timeout example (must be > 0) |
 
 Invalid values print an error on stderr and exit with code 2.
-
-## Test
-
-```sh
-go test -race -v -timeout 30s ./...
-go test -bench=. ./...
-```
